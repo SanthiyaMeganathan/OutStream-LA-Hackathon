@@ -1,0 +1,15 @@
+.content-details {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.content-details h3 {
+  margin-bottom: 0.5rem;
+}
+
+.content-details p {
+  color: #4b5563;
+}

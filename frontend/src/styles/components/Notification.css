@@ -1,0 +1,18 @@
+.notification {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.notification.info {
+  background: #3b82f6;
+}
+
+.notification.success {
+  background: #10b981;
+}
+
+.notification.error {
+  background: #ef4444;
+}

@@ -1,0 +1,13 @@
+.admin {
+  padding: 2rem;
+}
+
+.admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin th, .admin td {
+  border: 1px solid #e5e7eb;
+  padding: 0.8rem;
+}

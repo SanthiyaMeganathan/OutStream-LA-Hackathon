@@ -1,0 +1,215 @@
+/* 🚀 Hackathon-Ready Upload Page Styles */
+
+.upload-page {
+  max-width: 850px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  font-family: "Inter", "Poppins", sans-serif;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.upload-page h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  animation: slideUp 0.5s ease-in-out;
+}
+
+.upload-form label {
+  font-weight: 600;
+  color: #3b3b3b;
+  font-size: 1.05rem;
+}
+
+.upload-form input[type="text"],
+.upload-form textarea,
+.upload-form input[type="file"] {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid #e0e0e0;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  background-color: #fff;
+}
+
+.upload-form input:focus,
+.upload-form textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.upload-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* 🎨 Upload Buttons */
+.upload-form button {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.9rem 1.4rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+}
+
+.upload-form button:hover {
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+/* ✅ Uploaded Files Section */
+.uploaded-files {
+  animation: fadeIn 0.5s ease;
+  margin-top: 2rem;
+}
+
+.uploaded-files h2 {
+  text-align: center;
+  color: #4f46e5;
+  margin-bottom: 1.8rem;
+  font-weight: 700;
+}
+
+.uploaded-file-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+  margin-bottom: 1.5rem;
+  transition: all 0.25s ease;
+  border: 1px solid #e5e7eb;
+}
+
+.uploaded-file-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+  border-color: #c7d2fe;
+}
+
+/* 🖼️ File Preview */
+.file-preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0.7rem 0;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.file-preview-doc {
+  background: #eef2ff;
+  padding: 0.8rem;
+  border-radius: 10px;
+  font-weight: 500;
+  text-align: center;
+  color: #4338ca;
+}
+
+/* 📎 View & Copy Buttons */
+.view-file-button,
+.delete-button {
+  display: inline-block;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+}
+
+.view-file-button:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.delete-button {
+  background-color: #ef4444;
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.25);
+}
+
+.delete-button:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* ✅ Success Popup Animation */
+.success-popup {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+  animation: fadeSlideDown 2.5s ease-in-out;
+  z-index: 1000;
+}
+
+/* ⚙️ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 600px) {
+  .upload-page {
+    margin: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .upload-form input,
+  .upload-form textarea,
+  .upload-form button {
+    width: 100%;
+  }
+
+  .file-preview {
+    max-height: 220px;
+  }
+}
+  .upload-form button {
+    width: 100%;
+  }
+}
