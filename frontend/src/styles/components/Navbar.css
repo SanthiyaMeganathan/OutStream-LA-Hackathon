@@ -1,45 +1,243 @@
+/* Navbar container */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #111827;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
   color: #fff;
-  padding: 1rem 2rem;
+  font-family: 'Inter', 'Arial', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-.navbar .logo a {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #fff;
-  text-decoration: none;
-}
-
-.nav-links {
-  list-style: none;
+/* Logo */
+.nav-left {
   display: flex;
+  align-items: center;
   gap: 1.5rem;
 }
 
-.nav-links a {
-  color: #cbd5e1;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: #fff;
-}
-
-.connect-wallet {
-  background: #3b82f6;
-  border: none;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+.nav-left .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #00ff88, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: transform 0.2s ease;
 }
 
-.connect-wallet:hover {
-  background: #2563eb;
+.nav-left .logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-left a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+.nav-left a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #00ff88;
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.nav-left a:hover {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.nav-left a:hover::after {
+  width: 80%;
+}
+
+/* Wallet button */
+.nav-right {
+  position: relative;
+}
+
+.wallet-button {
+  background: linear-gradient(135deg, #444 0%, #555 100%);
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.wallet-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.wallet-button.connected {
+  background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+  color: #1a1a1a;
+  box-shadow: 0 4px 16px rgba(0, 255, 136, 0.3);
+}
+
+.wallet-button.connected:hover {
+  box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+}
+
+/* Hover dropdown container */
+.wallet-hover-info {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+  border-radius: 12px;
+  padding: 1.2rem;
+  min-width: 280px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.9rem;
+  z-index: 1001;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover info text and buttons */
+.wallet-hover-info p {
+  margin: 0.8rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.wallet-hover-info strong {
+  color: #00ff88;
+  font-size: 0.85rem;
+}
+
+.wallet-hover-info button.edit-btn,
+.wallet-hover-info button.copy-btn {
+  background: rgba(0, 255, 136, 0.1);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.wallet-hover-info button.edit-btn:hover,
+.wallet-hover-info button.copy-btn:hover {
+  background: rgba(0, 255, 136, 0.2);
+  transform: scale(1.1);
+}
+
+/* Action buttons */
+.wallet-hover-info .change-btn,
+.wallet-hover-info .disconnect-btn {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.wallet-hover-info .change-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+}
+
+.wallet-hover-info .change-btn:hover {
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.wallet-hover-info .disconnect-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.wallet-hover-info .disconnect-btn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1024px) {
+  .nav-left a {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-left {
+    gap: 0.8rem;
+  }
+
+  .nav-left a:not(:first-child) {
+    display: none;
+  }
+
+  .wallet-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .wallet-hover-info {
+    right: -1rem;
+    min-width: 260px;
+  }
+}
+
+/* Tooltip animation */
+.wallet-hover-info::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #2a2a2a;
 }

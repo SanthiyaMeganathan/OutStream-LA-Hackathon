@@ -1,14 +1,15 @@
-// src/main.jsx
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import React from "react";
+import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
-// import "./styles/index.css"; // optional if you create one for resets
+import { BrowserRouter } from "react-router-dom";
+import { WalletProvider } from "./context/WalletContext.jsx"; // <-- import provider
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <WalletProvider> {/* <-- wrap App inside WalletProvider */}
+        <App />
+      </WalletProvider>
     </BrowserRouter>
-  </StrictMode>
+  </React.StrictMode>
 );
